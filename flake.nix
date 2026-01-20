@@ -3,6 +3,7 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     secrets.url = "git+ssh://git@localgit/secrets.git";
     deploy-rs.url = "github:serokell/deploy-rs";
+    minecraft-server.url = "github:hexolexo/The_Forgotten_Wonderland_SMP_Flake";
     agenix = {
       url = "github:ryantm/agenix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -13,6 +14,7 @@
     nixpkgs,
     deploy-rs,
     agenix,
+    minecraft-server,
     secrets,
     ...
   }: {
@@ -22,6 +24,12 @@
       modules = [
         ./configuration.nix
         agenix.nixosModules.default
+        {
+          mcserver.secrets = {
+            minecraft-seed = "your-seed";
+            RCON_Password = "your-password";
+          };
+        }
       ];
     };
     deploy.nodes.the_forgotten_wonderland = {
